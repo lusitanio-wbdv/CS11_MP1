@@ -11,7 +11,7 @@
                 "-std=c11",
                 "${file}",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}.exe"
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
                 "cwd": "${fileDirname}"
@@ -24,4 +24,3 @@
         }
     ]
 }
-
