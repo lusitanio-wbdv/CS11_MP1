@@ -1,26 +1,91 @@
-// CMSC11
 #include <stdio.h>
+#include <stdlib.h>
+
+void border(){
+    char hashtag[15][15];
+     for (int i = 0; i != 15; i++)
+    {
+        for (int k = 0; k != 15; k++)
+        {
+            if (i == 0 || i == 14 || k == 0 || k == 14)
+            {
+                hashtag[i][k] = '#';
+                printf("%c ",hashtag[i][k]);
+            }
+            else
+            {
+                hashtag[i][k] = '  ';
+                printf("%c ", hashtag[i][k]);
+            }
+
+        }
+         printf("\n");
+    }
+    
+}
+
+void snake(){
+    char snake[1][1];
+    
+}
+void easy (){
+border();
+snake();
+}
+void difficult(){
+border();
+}
 int main() {
-    int start1;
+    int start1, start2;
+
     printf("=============================\n");
     printf("| Welcome To The Snake Game |\n");
-     printf("============================\n");
-    printf("Choose An Option:");
-    printf("\n(1) Start Game \n (2) Instructions \n (3 Exit Game\n");
+    printf("=============================\n");
+
+    printf("Choose An Option:\n");
+    printf("(1) Start Game\n");
+    printf("(2) Instructions\n");
+    printf("(3) Exit Game\n");
+
     scanf("%d", &start1);
-    switch(start1){
-       case 1: 
-       printf("Choose Your Difficulty\n");
-       printf("EASY\n DIFFICULT \n");
-       break;
-       case 2: 
-       printf(" Snake Game Etc etc");
-       break;
-       case 3:
-       break;
+
+   
+
+    switch(start1) {
+        case 1:
+            printf("\nChoose Your Difficulty:\n");
+            printf("1 - EASY\n");
+            printf("2 - DIFFICULT\n\n");
+            scanf("%d", &start2);
+            switch(start2){
+                case 1:
+                print("\n");
+                easy();
+                break;
+                case 2:
+                 print("\n");
+                difficult();
+                break;
+                default:
+                printf("Invalid option!\n");
+                break;
+            }
+            break;
+            
+
+        case 2:
+            printf("Snake Game Etc etc\n");
+            break;
+
+        case 3:
+            printf("Exiting Game...\n");
+            exit(0);
+            break;
+
         default:
             printf("Invalid option!\n");
-    }
-  
+            break;
+    } while(start1 != 3);
 
+    return 0;
 }
