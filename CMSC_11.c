@@ -36,8 +36,7 @@ void startmenu(void) {
     int choice;
 
     do {
-        clrscreen();
-
+    
         printf("=============================\n");
         printf("| Welcome To The Snake Game |\n");
         printf("=============================\n");
@@ -47,8 +46,13 @@ void startmenu(void) {
         printf("(3) EXIT GAME\n");
         printf("> ");
 
-        scanf(" %d", &choice);
+        if (scanf("%d", &choice) != 1) {
+    printf("Invalid input! Please enter a number.\n");
 
+    while (getchar() != '\n');
+
+    continue;
+}
         switch (choice) {
             case 1:
                 choosediff();
@@ -62,81 +66,117 @@ void startmenu(void) {
                 printf("EXITING THE GAME NOW...\n");
                 exit(0);
 
-            default:
-                printf("Invalid option!\n");
+              default:
+                 printf("Press ENTER to continue...");
+                getchar();
                 break;
         }
 
-    } while (choice != 3 || choice !=1);
+    } while (choice != 3);
 }
+
 
 int choosediff(void) {
     int choice;
 
-    clrscreen();
+    do {
+        clrscreen();
 
-    printf("=============================\n");
-    printf("| CHOOSE YOUR DIFFICULTY    |\n");
-    printf("=============================\n");
-    printf("Choose An Option:\n");
-    printf("(1) EASY\n");
-    printf("(2) DIFFICULT\n");
-    printf("(3) RETURN MENU\n");
-    printf("> ");
+        printf("=============================\n");
+        printf("| CHOOSE YOUR DIFFICULTY    |\n");
+        printf("=============================\n");
+        printf("Choose An Option:\n");
+        printf("(1) EASY\n");
+        printf("(2) DIFFICULT\n");
+        printf("(3) RETURN MENU\n");
+        printf("> ");
 
-    scanf(" %d", &choice);
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input! Please enter a number.\n");
 
-    switch (choice) {
-        case 1:
-            easy();
-            break;
+            while (getchar() != '\n');
 
-        case 2:
-            difficult();
-            break;
+            printf("Press ENTER to continue...");
+            getchar();
 
-        case 3:
-            return 3;
+            continue;
+        }
 
-        default:
-            printf("Invalid option!\n");
-            break;
-    }
+        while (getchar() != '\n');
+
+        switch (choice) {
+            case 1:
+                easy();
+                return 1;
+
+            case 2:
+                difficult();
+                return 1;
+
+            case 3:
+                clrscreen();
+                return 3;
+
+            default:
+                printf("Invalid option! Please Try Again.\n");
+                printf("Press ENTER to continue...");
+                getchar();
+                break;
+        }
+
+    } while (choice != 3);
 
     return 0;
 }
 
 
 
-int displayinstruk(void){
-int choice;
+int displayinstruk(void) {
+    int choice;
 
-    clrscreen();
+    do {
+        clrscreen();
 
-    printf("=============================\n");
-    printf("|    PLAYER INSTRUCTIONS     |\n");
-    printf("=============================\n");
-    printf("Yadayadadada \n");
-    printf("RETURN TO MENU? \n");
-    printf("(1) YES\n");
-    printf("(2) EXIT GAME\n");
-    printf("> ");
+        printf("=============================\n");
+        printf("|    PLAYER INSTRUCTIONS    |\n");
+        printf("=============================\n");
+        printf("Yadayadadada\n\n");
 
-    scanf(" %d", &choice);
+        printf("RETURN TO MENU?\n");
+        printf("(1) YES\n");
+        printf("(2) EXIT GAME\n");
+        printf("> ");
 
-    switch (choice) {
-        case 1:
-            return 1;
-            break;
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input! Please enter a number.\n");
 
-        case 2:
+            while (getchar() != '\n');
+
+            printf("Press ENTER to continue...");
+            getchar();
+
+            continue;
+        }
+
+        while (getchar() != '\n');
+
+        switch (choice) {
+            case 1:
+                clrscreen();
+                return 1;
+
+            case 2:
                 printf("EXITING THE GAME NOW...\n");
                 exit(0);
 
-        default:
-            printf("Invalid option!\n");
-            break;
-    }
+            default:
+                printf("Invalid option! Please Try Again.\n");
+                printf("Press ENTER to continue...");
+                getchar();
+                break;
+        }
+
+    } while (choice != 1);
 
     return 0;
 }
