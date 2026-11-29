@@ -10,11 +10,136 @@
 char board[HEIGHT][WIDTH];
 int game_status = 0;
 
+void clrscreen(void);
+void startmenu(void);
+int choosediff(void);
+int displayinstruk(void);
+void easy(void);
+void difficult(void);
+void fillgboard(void);
+void printgboard(void);
+void spawnpoint(void);
+void drawsnake(void);
+void movesnake(int changex, int changey);
+void playermoves(void);
+void snakedeath(void);
+void gamestart(void);
+
+
 struct Snake {
     int length;
     int coordx[SNAKELENGTH];
     int coordy[SNAKELENGTH];
 } snake;
+
+void startmenu(void) {
+    int choice;
+
+    do {
+        clrscreen();
+
+        printf("=============================\n");
+        printf("| Welcome To The Snake Game |\n");
+        printf("=============================\n");
+        printf("Choose An Option:\n");
+        printf("(1) START GAME\n");
+        printf("(2) INSTRUCTIONS\n");
+        printf("(3) EXIT GAME\n");
+        printf("> ");
+
+        scanf(" %d", &choice);
+
+        switch (choice) {
+            case 1:
+                choosediff();
+                break;
+
+            case 2:
+                displayinstruk();
+                break;
+
+            case 3:
+                printf("EXITING THE GAME NOW...\n");
+                exit(0);
+
+            default:
+                printf("Invalid option!\n");
+                break;
+        }
+
+    } while (choice != 3 || choice !=1);
+}
+
+int choosediff(void) {
+    int choice;
+
+    clrscreen();
+
+    printf("=============================\n");
+    printf("| CHOOSE YOUR DIFFICULTY    |\n");
+    printf("=============================\n");
+    printf("Choose An Option:\n");
+    printf("(1) EASY\n");
+    printf("(2) DIFFICULT\n");
+    printf("(3) RETURN MENU\n");
+    printf("> ");
+
+    scanf(" %d", &choice);
+
+    switch (choice) {
+        case 1:
+            easy();
+            break;
+
+        case 2:
+            difficult();
+            break;
+
+        case 3:
+            return 3;
+
+        default:
+            printf("Invalid option!\n");
+            break;
+    }
+
+    return 0;
+}
+
+
+
+int displayinstruk(void){
+int choice;
+
+    clrscreen();
+
+    printf("=============================\n");
+    printf("|    PLAYER INSTRUCTIONS     |\n");
+    printf("=============================\n");
+    printf("Yadayadadada \n");
+    printf("RETURN TO MENU? \n");
+    printf("(1) YES\n");
+    printf("(2) EXIT GAME\n");
+    printf("> ");
+
+    scanf(" %d", &choice);
+
+    switch (choice) {
+        case 1:
+            return 1;
+            break;
+
+        case 2:
+                printf("EXITING THE GAME NOW...\n");
+                exit(0);
+
+        default:
+            printf("Invalid option!\n");
+            break;
+    }
+
+    return 0;
+}
 
 void fillgboard(void) {
     int cl, rw;
@@ -63,24 +188,41 @@ void movesnake(int changex, int changey) {
     snake.coordy[0] += changey;
 }
 
-void usermoves(void) {
-    int move = getchar();
+void playermoves(void) {
+    int move;
+
+    move = getchar();
 
     switch (move) {
-        case 'w': movesnake( 0, -1); break;
-        case 's': movesnake( 0,  1); break;
-        case 'a': movesnake(-1,  0); break;
-        case 'd': movesnake( 1,  0); break;
-        case 'default': game_status = 1;   break;
+        case 'w':
+            movesnake(0, -1);
+            break;
+
+        case 's':
+            movesnake(0, 1);
+            break;
+
+        case 'a':
+            movesnake(-1, 0);
+            break;
+
+        case 'd':
+            movesnake(1, 0);
+            break;
+
+        case 'e':
+            game_status = 1;
+            break;
+
+        default:
+            break;
     }
 
-    while (move != '\n') {
+   while (move != '\n') {
     move = getchar();
-    }
 }
-
+}
 void snakedeath(void) {
-    int i;
 
     if (snake.coordx[0] <= 0 || snake.coordx[0] >= WIDTH-1 ||
         snake.coordy[0] <= 0 || snake.coordy[0] >= HEIGHT-1) {
@@ -88,17 +230,17 @@ void snakedeath(void) {
         return;
     }
 
-    for (i = 1; i < snake.length; i++) {
-        if (snake.coordx[0] == snake.coordx[i] &&
-            snake.coordy[0] == snake.coordy[i]) {
+    for (int i = 1; i < snake.length; i++) {
+        if (snake.coordx[0] == snake.coordx[i] && snake.coordy[0] == snake.coordy[i]) {
             game_status = 1;
             return;
         }
     }
 }
 
+
 void gamestart(void) {
-    int repeat, choice;
+
     spawnpoint();
 
     while (!game_status) {
@@ -107,43 +249,15 @@ void gamestart(void) {
         printf("|      SNAKE GAME START      |\n");
         printf("=============================\n");
         printf("\n---------------------------------\n\n");
-        printf("Type WASD to Move Your Snake! Use E to Exit :]\nScore: %d\n\n", snake.length);
+        printf("Type WASD to Move Your Snake! Use E to Exit :]\n Score: %d\n\n", snake.length);
 
         fillgboard();
         drawsnake();
         printgboard();
-        usermoves();
+        playermoves();
         snakedeath();
     }
-    printf("\nGame Over! You Have Lost :(\nYou Have Scored: %d\n", snake.length);
-    printf("Do You Want To Play Again?\n");
-    printf("(1) YES\n");
-    printf("(2) NO\n");
-    printf("> ");
-    scanf("%d",&repeat);
-    switch(repeat){
-        case 1:
-        clrscreen();
-        printf("\nChoose Your Difficulty:\n");
-        printf("(1) EASY\n");
-        printf("(2) DIFFICULT\n");
-        printf("> ");
-                scanf(" %d", &choice);
-                switch(choice){
-                    case 1:
-                    easy();
-                    break;
-                    case 2:
-                    difficult();
-                    break;
-                    default:
-                    break;
-                }
-        case 2:
-        return 0;
-    }
-    
-    
+    printf("you lost");
 }
 
 void easy(void) {
@@ -158,49 +272,6 @@ void difficult(void) {
 
 
 int main(void) {
-    int start1, start2;
-
-    for (;;) {
-        clrscreen();
-        printf("=============================\n");
-        printf("| Welcome To The Snake Game |\n");
-        printf("=============================\n");
-        printf("Choose An Option:\n");
-        printf("(1) Start Game\n");
-        printf("(2) Instructions\n");
-        printf("(3) Exit Game\n");
-        printf("> ");
-        scanf(" %d", &start1);
-        switch (start1) {
-            case 1:
-                printf("\nChoose Your Difficulty:\n");
-                printf("(1) EASY\n");
-                printf("(2) DIFFICULT\n");
-                printf("> ");
-                scanf(" %d", &start2)
-                switch(start2){
-                    case 1:
-                    easy();
-                    break;
-                    case 2:
-                    difficult();
-                    break;
-                    default:
-                    break;
-                }
-            case 2:
-                printf("\nMove with w/a/s/d, quit with q.\n");
-                printf("Press Enter to go back...");
-                getchar();
-                break;
-
-            case 3:
-                printf("Exiting Game...\n");
-                return 0;
-
-            default:
-                printf("Invalid option!\n");
-                break;
-        }
-    }
+    startmenu();
+    return 0;
 }
