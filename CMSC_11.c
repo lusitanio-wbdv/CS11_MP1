@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 // the size of the 2 dimensional array
 #define HEIGHT 15
 #define WIDTH  15
 // for the snake to be able to fit within the 2d array, the dimensions are multiplied then halved
 #define SNAKELENGTH ((HEIGHT*WIDTH)/2)
+#define FOODSMAX ((HEIGHT*WIDTH)/10)
 
 char board[HEIGHT][WIDTH];
 int game_status = 0;
@@ -32,6 +34,11 @@ struct Snake {
     int coordy[SNAKELENGTH];
 } snake;
 
+struct Food {
+    int coordx, coordy;
+    int consumed;
+} food[FOODSMAX];
+
 void startmenu(void) {
     int choice;
 
@@ -47,12 +54,10 @@ void startmenu(void) {
         printf("> ");
 
         if (scanf("%d", &choice) != 1) {
-    printf("Invalid input! Please enter a number.\n");
-
-    while (getchar() != '\n');
-
-    continue;
-}
+        printf("Please Try Again!\n");
+        while (getchar() != '\n');
+        continue;
+        }
         switch (choice) {
             case 1:
                 choosediff();
@@ -86,8 +91,8 @@ int choosediff(void) {
         printf("| CHOOSE YOUR DIFFICULTY    |\n");
         printf("=============================\n");
         printf("Choose An Option:\n");
-        printf("(1) EASY\n");
-        printf("(2) DIFFICULT\n");
+        printf("(1) EASY mode \n");
+        printf("(2) DIFFICULT mode \n");
         printf("(3) RETURN MENU\n");
         printf("> ");
 
@@ -220,34 +225,71 @@ void drawsnake(void) {
 }
 
 void movesnake(int changex, int changey) {
+
+    snake.coordx[0] += changex;
+    snake.coordy[0] += changey;
+
+}
+void movebody(void) {
+
     for (int i = snake.length - 1; i > 0; i--) {
         snake.coordx[i] = snake.coordx[i-1];
         snake.coordy[i] = snake.coordy[i-1];
     }
-    snake.coordx[0] += changex;
-    snake.coordy[0] += changey;
-}
 
+}
+void foodsystem(int tailx, int taily) {
+
+    for (int i = 0; i < FOODSMAX; i++) {
+
+        if (!food[i].consumed) {
+
+            if (food[i].coordx == snake.coordx[0] &&
+                food[i].coordy == snake.coordy[0]) {
+
+                food[i].consumed = 1;
+
+                if (snake.length < SNAKELENGTH) {
+
+                    snake.coordx[snake.length] = tailx;
+                    snake.coordy[snake.length] = taily;
+
+                    snake.length++;
+                }
+            }
+        }
+    }
+}
 void playermoves(void) {
     int move;
+    int tailx = snake.coordx[snake.length-1];
+    int taily = snake.coordy[snake.length-1];
 
     move = getchar();
 
     switch (move) {
         case 'w':
+            movebody();
             movesnake(0, -1);
+            foodsystem(tailx, taily);
             break;
 
         case 's':
+            movebody();
             movesnake(0, 1);
+            foodsystem(tailx, taily);
             break;
 
         case 'a':
+            movebody();
             movesnake(-1, 0);
+            foodsystem(tailx, taily);
             break;
 
         case 'd':
+            movebody();
             movesnake(1, 0);
+            foodsystem(tailx, taily);
             break;
 
         case 'e':
@@ -258,10 +300,54 @@ void playermoves(void) {
             break;
     }
 
-   while (move != '\n') {
-    move = getchar();
+    while (move != '\n') {
+        move = getchar();
+    }
 }
+void drawfood() {
+
+    for(int i=0; i<FOODSMAX; i++) {
+        if( !food[i].consumed ) {
+            board[food[i].coordy][food[i].coordx] = 'F';
+        }
+    }
 }
+
+void placefood() {
+    int isSomethingThere;
+
+    for (int i = 0; i < FOODSMAX; i++) {
+
+        do {
+            isSomethingThere = 1;
+
+            food[i].coordx = 1 + rand() % (WIDTH-2);
+            food[i].coordy = 1 + rand() % (HEIGHT-2);
+
+            // Check if food overlaps with snake
+            for (int j = 0; j < snake.length; j++) {
+                if (food[i].coordx == snake.coordx[j] &&
+                    food[i].coordy == snake.coordy[j]) {
+                    isSomethingThere = 0;
+                    break;
+                }
+            }
+
+            // Check if food overlaps with another food
+            for (int j = 0; j < i; j++) {
+                if (food[i].coordx == food[j].coordx &&
+                    food[i].coordy == food[j].coordy) {
+                    isSomethingThere = 0;
+                    break;
+                }
+            }
+
+        } while (!isSomethingThere);
+
+        food[i].consumed = 0;
+    }
+}
+
 void snakedeath(void) {
 
     if (snake.coordx[0] <= 0 || snake.coordx[0] >= WIDTH-1 ||
@@ -280,8 +366,11 @@ void snakedeath(void) {
 
 
 void gamestart(void) {
+     srand(time(0));
 
-    spawnpoint();
+     spawnpoint();
+    placefood();
+    
 
     while (!game_status) {
         clrscreen();
@@ -293,6 +382,7 @@ void gamestart(void) {
 
         fillgboard();
         drawsnake();
+        drawfood();
         printgboard();
         playermoves();
         snakedeath();
