@@ -1,41 +1,68 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void border(){
-    char hashtag[15][15];
-     for (int i = 0; i != 15; i++)
-    {
-        for (int k = 0; k != 15; k++)
-        {
-            if (i == 0 || i == 14 || k == 0 || k == 14)
-            {
-                hashtag[i][k] = '#';
-                printf("%c ",hashtag[i][k]);
-            }
-            else
-            {
-                hashtag[i][k] = '  ';
-                printf("%c ", hashtag[i][k]);
-            }
+int game_status=0;
+typedef int GAME_BOARD;
+GAME_BOARD height=15, width=15;
+// typedef is used for less confusion in drawing the board, this is for the size of the whole board
+char board[height][width];
 
+
+
+void fill_gboard()  {
+
+    int rows,cols;
+    
+    for(cols = 0; cols<width; cols++) {
+        for(rows=0; rows<height; rows++) {
+            if(rows == 0 || cols == 0|| rows == height-1 || cols == width-1) {
+                board[cols][rows]= '#';
+            }else{
+                board[cols][rows] = ' ';
+            }
         }
-         printf("\n");
     }
-    
 }
 
-void snake(){
-    char snake[1][1];
-    
+void print_board() {
+    int rows,cols;
+        
+    for(cols=0; cols<width; cols++) {
+        for(rows=0; rows<height; rows++) {
+            printf("%c%c", board[rows][cols], board[rows][cols]);
+        }
+        printf('\n');
+    }    
 }
+
+void clrscreen() {
+    printf("\033[2J\033[1;1H");
+     system("cls");  
+     system("clear");  
+}
+
+
 void easy (){
-border();
-snake();
+    clrscreen();
+    printf("=============================\n");
+    printf("|        GAME START         |\n");
+    printf("=============================\n");
+    fill_gboard();
+    print_board();
+    system("");     
+
 }
 void difficult(){
-border();
+    clrscreen();
+    printf("=============================\n");
+    printf("|        GAME START         |\n");
+    printf("=============================\n");
+    fill_gboard();
+    print_board();
+    system("");     
 }
 int main() {
+
     int start1, start2;
 
     printf("=============================\n");
@@ -48,10 +75,11 @@ int main() {
     printf("(3) Exit Game\n");
 
     scanf("%d", &start1);
+do{
+            clrscreen();
 
-   
-
-    switch(start1) {
+            
+switch(start1) {
         case 1:
             printf("\nChoose Your Difficulty:\n");
             printf("1 - EASY\n");
@@ -59,15 +87,17 @@ int main() {
             scanf("%d", &start2);
             switch(start2){
                 case 1:
-                print("\n");
+                printf("\n");
                 easy();
                 break;
                 case 2:
-                 print("\n");
+                 printf("\n");
+                
                 difficult();
                 break;
                 default:
                 printf("Invalid option!\n");
+                
                 break;
             }
             break;
@@ -85,7 +115,9 @@ int main() {
         default:
             printf("Invalid option!\n");
             break;
-    } while(start1 != 3);
+    } 
+}
+    while(start1 != 3);
 
     return 0;
 }
