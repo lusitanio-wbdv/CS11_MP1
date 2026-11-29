@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 void border(){
     char hashtag[15][15];
@@ -21,6 +22,7 @@ void border(){
         }
          printf("\n");
     }
+
     
 }
 
@@ -28,6 +30,27 @@ void snake(){
     char snake[1][1];
     
 }
+
+void food_prompt(){
+    printf("Number of food to be spawned: ");
+    scanf("%d", &food_num);
+    if (food_num > 196 || food_num <=0){
+        printf("Invalid number of food! Please select a value between 1 and 196.\n");
+
+    }
+}
+
+void initial_food(){
+    char food[14][14];
+    for (int i = 0; i<foods/2; i++)
+    {
+        food[i].x = 1 + rand() % (cols-2);
+        food[i].y = 1 + rand() % (rows-2);
+        food[i].consumed = 0;
+    }
+
+}
+
 void easy (){
 border();
 snake();
@@ -37,7 +60,8 @@ border();
 }
 int main() {
     int start1, start2;
-
+    int food_num;
+    
     printf("=============================\n");
     printf("| Welcome To The Snake Game |\n");
     printf("=============================\n");
