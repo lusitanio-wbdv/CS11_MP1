@@ -172,13 +172,7 @@ void displayinstruk(void) {
         printf("|    PLAYER INSTRUCTIONS    |\n");
         printf("=============================\n");
 
-        printf("Use W A S D to move your snake.\n");
-        printf("Eat the F food to grow longer.\n");
-        printf("Don't hit the walls or your own body.\n");
-        printf("Eat all the food to activate the gate.\n");
-        printf("Reach the $ gate with your entire snake to win.\n");
-        printf("Press E to quit the game.\n\n");
-
+       
         printf("RETURN TO MENU?\n");
         printf("(1) YES\n");
         printf("(2) EXIT GAME\n");
@@ -580,19 +574,14 @@ void easy(void) {
 
 
 void difficult(void) {
-
     clrscreen();
-
     gamestart();
 }
 
 
 
 int main(void) {
-
     srand(time(0));
-
     startmenu();
-
     return 0;
 }
